@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="tl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Interview Journal 2025–2026</title>
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        background-color: #111;
+        color: #f0f0f0;
+        margin: 0;
+        padding: 20px;
+    }
+
+    h1 {
+        text-align: center;
+        color: #ff69b4;
+    }
+
+    table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 20px;
+    }
+
+    th, td {
+        border: 1px solid #555;
+        padding: 15px;
+        text-align: left;
+        vertical-align: top;
+    }
+
+    th {
+        background-color: #222;
+        color: #fff;
+    }
+
+    td {
+        cursor: pointer;
+    }
+
+    td img {
+        width: 100px;
+        height: 100px;
+        border-radius: 10px;
+        transition: 2s ease;
+    }
+
+    td img:hover {
+        filter: hue-rotate(180deg) saturate(2);
+        box-shadow: 0 0 20px #ff69b4;
+    }
+
+    .highlight {
+        color: #ff69b4;
+        font-weight: bold;
+    }
+
+    /* Button for AI voice */
+    .voice-button {
+        background-color: #444;
+        color: #fff;
+        border: none;
+        padding: 5px 10px;
+        border-radius: 5px;
+        cursor: pointer;
+        margin-top: 5px;
+    }
+    .voice-button:hover {
+        background-color: #ff69b4;
+    }
+</style>
+</head>
+<body>
+
+<h1>Interview Journal 2025–2026</h1>
+
+<table>
+    <thead>
+        <tr>
+            <th>Petsa</th>
+            <th>Entry</th>
+            <th>Picture</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td>2026-01-11</td>
+            <td class="voice">
+                Pagbinasted ka ng taong mahal mo mapa-first love man o second love. At binasted ka pa lalo ni monogamy at binasted ka pa ni tanga na bigamy akala mo hindi makamove on pero ex na may third party na sya. Mambababae ka ba habambuhay sa polygamy o hindi.<br><br>
+                <span class="highlight">Ang sagot ko:</span> Oo polygamy law na kamo tayo marami pa naman diyang asawa sa isla pati sa mga dagat. Mahal ko mga kabit ko para pagbumalik si one is to one tangina ng mga yun wala akong mapapala doon. Mas gusto ko milyon, bilyon, trilyon pero kapag si ex naghabol bagsak nya sementeryo monogamy pa ba hindi na. Pag sya nakipagbreak sa monogamy to bigamy. Tapos na maliligayang araw ng mga exes polygamy mas better. Lahat imbitado sa party kaya sino tanga sya lang walang iba ang mas tanga ang hindi tanga marami mas loyal hindi nambabasted yan dahil ang mga bagong darating walang kasalanan. Ang may kasalanan is yung nambusted pag sya galit magagalit ako sa kanya habambuhay. Kaya kahit magpakamatay pa mga ex na nambusted sa atin sila lumuhod at magmakaawa ng balikan tayo kasi move on at break up isang beses lang katangahan yun para sa kanya. Tanggapin nya na ang pagpapakasal ng monogamy ay pangit pakinggan. Kung damihin mo mga nanay mo mas loyal yan atlis sila na wala ng iba. Paki ko sa kanila kung hindi tugma ang nararamdaman sila maghabol kasi kung ako mambabasted ayaw namin yun. Ang ibabasted lang natin yung hindi na single kaya sya nagcommit ng adultery kung hindi ko anak yan at anak yan ni third party. Basted ko na mga exes. Yung mga concubinage focus tayo sa utak dito mas loyal mangalahati matira matibay. Kung loyal mga yan sila maghabol at magfofocus sayo. Kasi kung may harang yan ayusin nya buhay nya. Pass ako dyan marami pa namang isda sa dagat e. Mahal ko mga jowas ko pakasalan ko sila basic math. Para kapag si ex nagsisi nung binasted tayo. Kawawa kalusugan nya sementeryo bagsak move on na talaga past si ex madami na tayong jowa sa future.
+                <br><button class="voice-button" onclick="speakText(this, 'male')">🔊 Lalaki</button>
+                <button class="voice-button" onclick="speakText(this, 'female')">🔊 Babae</button>
+            </td>
+            <td><img src="https://via.placeholder.com/100" alt="Interview Image"></td>
+        </tr>
+        <!-- Maaari kang magdagdag ng higit pang rows dito -->
+    </tbody>
+</table>
+
+<script>
+function speakText(button, gender) {
+    const td = button.parentElement;
+    const text = td.innerText.replace("🔊 Lalaki🔊 Babae", "");
+    const utterance = new SpeechSynthesisUtterance(text);
+    
+    // Piliin ang boses batay sa gender
+    const voices = speechSynthesis.getVoices();
+    if (gender === 'male') {
+        utterance.voice = voices.find(voice => voice.lang.startsWith('en') && voice.name.toLowerCase().includes('male')) || voices[0];
+    } else {
+        utterance.voice = voices.find(voice => voice.lang.startsWith('en') && voice.name.toLowerCase().includes('female')) || voices[0];
+    }
+    utterance.lang = 'tl-PH'; // Tagalog
+    speechSynthesis.speak(utterance);
+}
+</script>
+
+</body>
+</html>
